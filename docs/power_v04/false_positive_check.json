@@ -1,0 +1,18 @@
+{
+ "0.0": {
+  "n": 20,
+  "reject_p_wild": 0.05,
+  "reject_p_cluster": 0.1,
+  "mean_beta": 0.005067585148105813,
+  "n_clusters": 10,
+  "n_cells": 20
+ },
+ "0.3": {
+  "n": 6,
+  "reject_p_wild": 0.8333333333333334,
+  "reject_p_cluster": 1.0,
+  "mean_beta": -0.8787157041386471,
+  "n_clusters": 10,
+  "n_cells": 20
+ }
+}

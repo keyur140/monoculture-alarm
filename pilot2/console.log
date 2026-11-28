@@ -1,0 +1,19 @@
+2026-11-06 21:55:50,375 INFO run 20261106T215550Z_pilot_ingest_80bf started (stage=pilot_ingest)
+2026-11-06 21:55:56,067 INFO run 20261106T215550Z_pilot_ingest_80bf finished: ok (5.7s)
+2026-11-06 21:55:56,076 INFO run 20261106T215556Z_embed_8dba started (stage=embed)
+2026-11-06 21:56:02,300 INFO embeddings: 98495 reused from cache, 0 computed now
+2026-11-06 21:56:02,685 INFO run 20261106T215556Z_embed_8dba finished: ok (6.6s)
+2026-11-06 21:56:02,719 INFO run 20261106T215602Z_extract_24ee started (stage=extract)
+2026-11-06 21:56:07,881 INFO run 20261106T215602Z_extract_24ee finished: ok (5.2s)
+2026-11-06 21:56:09,168 INFO run 20261106T215609Z_panel_0a07 started (stage=panel)
+2026-11-06 21:56:29,528 INFO run 20261106T215609Z_panel_0a07 finished: ok (20.4s)
+2026-11-06 21:56:29,553 INFO run 20261106T215629Z_did_a0f2 started (stage=did)
+2026-11-06 21:56:49,698 INFO run 20261106T215629Z_did_a0f2 finished: ok (20.1s)
+2026-11-06 21:56:49,702 INFO run 20261106T215649Z_multiverse_6359 started (stage=multiverse)
+2026-11-06 21:57:02,897 INFO panel for assignment=all_authors: 142 cells
+2026-11-06 21:57:15,688 INFO panel for assignment=first_author: 158 cells
+2026-11-06 21:57:17,217 INFO run 20261106T215649Z_multiverse_6359 finished: ok (27.5s)
+2026-11-06 21:57:17,220 INFO run 20261106T215717Z_index_43f5 started (stage=index)
+2026-11-06 21:57:25,950 INFO run 20261106T215717Z_index_43f5 finished: ok (8.7s)
+report written to pilot2/reports/20261106T215725Z
+PILOT RUN 2 DONE; headline: llm_dose (country design failed its first-stage pass test)

@@ -1,0 +1,8 @@
+{
+  "exclude_from_confirmatory": [
+    "Neuroscience",
+    "Physics and Astronomy"
+  ],
+  "reason": "Used in an exploratory holdout pilot (run 2026-11-06, before preregistration). Excluded from all confirmatory Study 1 analyses so the pilot cannot inform the confirmatory test.",
+  "pilot_sample": "pilot_sample/works_pilot_sample.parquet (SHA-256 in pilot_sample/SHA256SUMS.txt)"
+}

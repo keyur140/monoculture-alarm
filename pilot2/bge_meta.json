@@ -1,0 +1,16 @@
+{
+  "model": "BAAI/bge-base-en-v1.5",
+  "text": "title + '. ' + abstract",
+  "normalize": true,
+  "max_seq_length": 512,
+  "n": 98495,
+  "device": "cpu",
+  "torch": "2.15.0+cu132",
+  "rows_aligned_to": "works_pilot_sample.parquet",
+  "hf_revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+  "sentence_transformers": "6.2.0",
+  "created_utc": "2026-11-06T21:55Z",
+  "vectors_sha256": "0a64db3385a5ce5e1fa6c6dc3e68264f0b59b412f3c84a7f45de3f0fefdd11a5",
+  "index_sha256": "abc4e7f9c96a7403f7e3f5477206a521a1ece21f3845e7202829a5b8e4813774",
+  "script": "bge_chunks.py (resumable, 2048-row chunks, batch 32)"
+}

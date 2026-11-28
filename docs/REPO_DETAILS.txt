@@ -1,0 +1,9 @@
+GitHub > repo page > About (gear icon) > Edit repository details
+
+Description:
+Preregistered, fully computational study of whether AI is narrowing the ideas of science. Open models, free data, SHA-256 audit trail.
+
+Website: (the OSF registration link, once it exists)
+
+Topics:
+science-of-science, large-language-models, idea-diversity, difference-in-differences, preregistration, open-science, reproducibility, benchmark, openalex, llm-evaluation

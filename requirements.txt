@@ -1,0 +1,13 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+statsmodels>=0.14
+pyyaml>=6.0
+requests>=2.31
+matplotlib>=3.8
+pyarrow>=14
+tqdm>=4.66
+python-dotenv>=1.0
+# Embeddings (GPU optional). Comment out to use the offline tfidf backend only.
+sentence-transformers>=3.0

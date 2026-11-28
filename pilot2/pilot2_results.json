@@ -1,0 +1,304 @@
+{
+  "did": {
+    "design": "country_access",
+    "primary_metric": "vendi",
+    "primary": {
+      "outcome": "vendi",
+      "beta_sd": 0.13806360894848368,
+      "se": 0.10140174426157608,
+      "ci95": [
+        -0.060680157773746524,
+        0.3368073756707139
+      ],
+      "p_cluster": 0.173339744400558,
+      "n_cells": 18,
+      "n_obs": 110,
+      "n_clusters": 12,
+      "p_wild": 0.2,
+      "wild_weights": "webb",
+      "covariates": [
+        "mean_log_n_authors",
+        "share_biorxiv",
+        "log_n_cell"
+      ]
+    },
+    "secondary": [
+      {
+        "outcome": "mean_pairwise_distance",
+        "beta_sd": 0.16581918506836807,
+        "se": 0.07890723460485959,
+        "ci95": [
+          0.011163847123190629,
+          0.3204745230135455
+        ],
+        "p_cluster": 0.03560195298211816,
+        "n_cells": 18,
+        "n_obs": 110,
+        "n_clusters": 12,
+        "covariates": [
+          "mean_log_n_authors",
+          "share_biorxiv",
+          "log_n_cell"
+        ]
+      },
+      {
+        "outcome": "dispersion",
+        "beta_sd": 0.16793765869008306,
+        "se": 0.08067856417410868,
+        "ci95": [
+          0.00981057858442655,
+          0.3260647387957396
+        ],
+        "p_cluster": 0.0373822401156402,
+        "n_cells": 18,
+        "n_obs": 110,
+        "n_clusters": 12,
+        "covariates": [
+          "mean_log_n_authors",
+          "share_biorxiv",
+          "log_n_cell"
+        ]
+      },
+      {
+        "outcome": "cluster_entropy",
+        "beta_sd": 0.10529557583298282,
+        "se": 0.14077458183012598,
+        "ci95": [
+          -0.1706175344927508,
+          0.38120868615871645
+        ],
+        "p_cluster": 0.4544764883347857,
+        "n_cells": 18,
+        "n_obs": 110,
+        "n_clusters": 12,
+        "covariates": [
+          "mean_log_n_authors",
+          "share_biorxiv",
+          "log_n_cell"
+        ]
+      },
+      {
+        "outcome": "topic_hill1",
+        "beta_sd": 0.006846095003858174,
+        "se": 0.054522048438800236,
+        "ci95": [
+          -0.10001515629953857,
+          0.11370734630725492
+        ],
+        "p_cluster": 0.9000757760389559,
+        "n_cells": 18,
+        "n_obs": 110,
+        "n_clusters": 12,
+        "covariates": [
+          "mean_log_n_authors",
+          "share_biorxiv",
+          "log_n_cell"
+        ]
+      },
+      {
+        "outcome": "method_richness_rarefied",
+        "beta_sd": -0.022208203596374994,
+        "se": 0.27396289122287515,
+        "ci95": [
+          -0.5591656034936747,
+          0.5147491963009247
+        ],
+        "p_cluster": 0.9353919964176198,
+        "n_cells": 18,
+        "n_obs": 110,
+        "n_clusters": 12,
+        "covariates": [
+          "mean_log_n_authors",
+          "share_biorxiv",
+          "log_n_cell"
+        ]
+      }
+    ],
+    "first_stage_marker_rate": {
+      "outcome": "marker_rate",
+      "beta_sd": -0.6810423501154533,
+      "se": 0.7318347784437685,
+      "ci95": [
+        -2.1154121584990895,
+        0.7533274582681829
+      ],
+      "p_cluster": 0.35206270274520457,
+      "n_cells": 18,
+      "n_obs": 110,
+      "n_clusters": 12,
+      "covariates": [
+        "mean_log_n_authors",
+        "share_biorxiv",
+        "log_n_cell"
+      ]
+    },
+    "placebo": {
+      "outcome": "vendi",
+      "beta_sd": 0.02910425693082111,
+      "se": 0.13675786893585629,
+      "ci95": [
+        -0.23893624078590628,
+        0.2971447546475485
+      ],
+      "p_cluster": 0.8314705159512628,
+      "n_cells": 18,
+      "n_obs": 74,
+      "n_clusters": 12,
+      "covariates": [
+        "mean_log_n_authors",
+        "share_biorxiv",
+        "log_n_cell"
+      ],
+      "placebo_start": "2020-12-01"
+    },
+    "first_stage_gate": {
+      "enabled": true,
+      "passed": false,
+      "beta_sd": -0.6810423501154533,
+      "p_one_sided": 0.8239686486273977,
+      "alpha": 0.05,
+      "rule": "access minus restricted rise in LLM-marker rate > 0, one-sided p < alpha"
+    },
+    "dose_primary": {
+      "outcome": "vendi",
+      "beta_sd": 0.041207186962629205,
+      "se": 0.05253047004125244,
+      "ci95": [
+        -0.061750642409185874,
+        0.14416501633444428
+      ],
+      "p_cluster": 0.43277990902259533,
+      "n_cells": 18,
+      "n_obs": 110,
+      "n_clusters": 12,
+      "p_wild": 0.376,
+      "wild_weights": "webb",
+      "covariates": [
+        "mean_log_n_authors",
+        "share_biorxiv",
+        "log_n_cell"
+      ]
+    },
+    "dose_secondary": [
+      {
+        "outcome": "mean_pairwise_distance",
+        "beta_sd": -0.014336484983730177,
+        "se": 0.04597109436303898,
+        "ci95": [
+          -0.10443817426517887,
+          0.07576520429771852
+        ],
+        "p_cluster": 0.7551479231194089,
+        "n_cells": 18,
+        "n_obs": 110,
+        "n_clusters": 12,
+        "covariates": [
+          "mean_log_n_authors",
+          "share_biorxiv",
+          "log_n_cell"
+        ]
+      },
+      {
+        "outcome": "dispersion",
+        "beta_sd": -0.024918822805067797,
+        "se": 0.043871196219423314,
+        "ci95": [
+          -0.11090478735382728,
+          0.06106714174369168
+        ],
+        "p_cluster": 0.5700352256021026,
+        "n_cells": 18,
+        "n_obs": 110,
+        "n_clusters": 12,
+        "covariates": [
+          "mean_log_n_authors",
+          "share_biorxiv",
+          "log_n_cell"
+        ]
+      },
+      {
+        "outcome": "cluster_entropy",
+        "beta_sd": -0.033925606745344485,
+        "se": 0.03155080826404976,
+        "ci95": [
+          -0.09576405462601072,
+          0.027912841135321748
+        ],
+        "p_cluster": 0.2822543012177786,
+        "n_cells": 18,
+        "n_obs": 110,
+        "n_clusters": 12,
+        "covariates": [
+          "mean_log_n_authors",
+          "share_biorxiv",
+          "log_n_cell"
+        ]
+      },
+      {
+        "outcome": "topic_hill1",
+        "beta_sd": -0.0008094207434863401,
+        "se": 0.02012286105334399,
+        "ci95": [
+          -0.040249503673944295,
+          0.038630662186971615
+        ],
+        "p_cluster": 0.9679145921937928,
+        "n_cells": 18,
+        "n_obs": 110,
+        "n_clusters": 12,
+        "covariates": [
+          "mean_log_n_authors",
+          "share_biorxiv",
+          "log_n_cell"
+        ]
+      },
+      {
+        "outcome": "method_richness_rarefied",
+        "beta_sd": -0.03872566201340999,
+        "se": 0.13495231671201913,
+        "ci95": [
+          -0.30322734239921034,
+          0.22577601837239036
+        ],
+        "p_cluster": 0.7741443937165273,
+        "n_cells": 18,
+        "n_obs": 110,
+        "n_clusters": 12,
+        "covariates": [
+          "mean_log_n_authors",
+          "share_biorxiv",
+          "log_n_cell"
+        ]
+      }
+    ],
+    "headline": "llm_dose (country design failed its first-stage pass test)",
+    "full_window": {
+      "outcome": "vendi",
+      "beta_sd": 0.24777847843226203,
+      "se": 0.0921199225778208,
+      "ci95": [
+        0.06722674792111508,
+        0.428330208943409
+      ],
+      "p_cluster": 0.007150808470792889,
+      "n_cells": 18,
+      "n_obs": 142,
+      "n_clusters": 12,
+      "covariates": [
+        "mean_log_n_authors",
+        "share_biorxiv",
+        "log_n_cell"
+      ]
+    },
+    "pretrend_p": 0.9803748809867865,
+    "pretrend_slope_sd_per_year": 0.0009627170507774882
+  },
+  "multiverse": {
+    "n_specs": 96,
+    "median_beta_sd": 0.1715521247944548,
+    "share_negative": 0.17708333333333334,
+    "share_sig_negative": 0.020833333333333332,
+    "share_sig_positive": 0.3333333333333333,
+    "expected_by_chance_each_side": 0.025
+  }
+}
