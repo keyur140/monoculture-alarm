@@ -133,7 +133,7 @@ summaries:
 # ---------------------------------------------------------------------
 snapshot:
   manifest_url: https://openalex.s3.amazonaws.com/data/parquet/manifest.json
-  expected_release: null            # set to the release date at freeze, e.g. "2026-11-xx"
+  expected_release: "2026-10-14"       # OpenAlex snapshot release, checked against manifest.json at freeze
 
 # ---------------------------------------------------------------------
 # DiD estimation
@@ -186,7 +186,7 @@ experiment:
 # ---------------------------------------------------------------------
 llms:
   extractor: {base_url_env: LLM_A_BASE_URL, api_key_env: LLM_A_API_KEY, model: "qwen2.5:14b-instruct"}
-  gen_a:     {base_url_env: LLM_A_BASE_URL, api_key_env: LLM_A_API_KEY, model: "llama3.1:8b-instruct"}
+  gen_a:     {base_url_env: LLM_A_BASE_URL, api_key_env: LLM_A_API_KEY, model: "llama3.1:8b-instruct-q4_K_M"}
   gen_b:     {base_url_env: LLM_A_BASE_URL, api_key_env: LLM_A_API_KEY, model: "qwen2.5:14b-instruct"}
   gen_c:     {base_url_env: LLM_A_BASE_URL, api_key_env: LLM_A_API_KEY, model: "mistral-nemo:12b"}
   judge_a:   {base_url_env: LLM_A_BASE_URL, api_key_env: LLM_A_API_KEY, model: "gemma2:27b"}

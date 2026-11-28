@@ -1,0 +1,39 @@
+{
+  "embedding": {
+    "model": "BAAI/bge-base-en-v1.5",
+    "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+  },
+  "llms": {
+    "extractor": {
+      "model": "qwen2.5:14b-instruct",
+      "digest": "sha256:7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+      "source": "registry.ollama.ai"
+    },
+    "gen_a": {
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "digest": "sha256:46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "source": "registry.ollama.ai"
+    },
+    "gen_b": {
+      "model": "qwen2.5:14b-instruct",
+      "digest": "sha256:7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+      "source": "registry.ollama.ai"
+    },
+    "gen_c": {
+      "model": "mistral-nemo:12b",
+      "digest": "sha256:e7e06d107c6c86ed0cf45445f1790720b5092149c4c95f4d965844e9afbfdc89",
+      "source": "registry.ollama.ai"
+    },
+    "judge_a": {
+      "model": "gemma2:27b",
+      "digest": "sha256:53261bc9c192c1cb5fcc898dd3aa15da093f5ab6f08e17e48cf838bb1c58abfe",
+      "source": "registry.ollama.ai"
+    },
+    "judge_b": {
+      "model": "phi4:14b",
+      "digest": "sha256:ac896e5b8b34a1f4efa7b14d7520725140d5512484457fab45d2a4ea14c69dba",
+      "source": "registry.ollama.ai"
+    }
+  },
+  "pinned_utc": "2026-11-28T07:53:33.260729+00:00"
+}
