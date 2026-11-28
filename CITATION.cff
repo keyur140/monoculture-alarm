@@ -10,4 +10,8 @@ authors:
 version: 0.4.3
 date-released: 2026-11-28
 license: MIT
+identifiers:
+  - type: url
+    value: "https://osf.io/wvuc7/"
+    description: "OSF preregistration"
 keywords: [science of science, large language models, idea diversity, difference-in-differences, open science]

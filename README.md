@@ -2,13 +2,15 @@
 
 **Is AI quietly making all of science think alike?**
 
-![status](https://img.shields.io/badge/status-preregistration%20pending-orange)
+Preregistered on OSF on 28 November 2026: https://osf.io/wvuc7/ (frozen kit v0.4.3, bundle SHA-256 `a1eceb4384b81c71ae48367dbf92f2fc52f01bd026943cba26ebe49fb67824ff`).
+
+[![status](https://img.shields.io/badge/status-preregistered%20on%20OSF-brightgreen)](https://osf.io/wvuc7/)
 ![version](https://img.shields.io/badge/version-0.4.3-blue)
 ![license code](https://img.shields.io/badge/code-MIT-green)
 ![license data](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
 ![models](https://img.shields.io/badge/models-open--source%20only-purple)
-![tests](https://img.shields.io/badge/tests-10%2F10%20pass-brightgreen)
+![tests](https://img.shields.io/badge/tests-11%2F11%20pass-brightgreen)
 ![prereg audit](https://img.shields.io/badge/prereg%20audit-75%2F75%20pass-brightgreen)
 
 **Author:** KEYUR SHAILESHKUMAR PATEL ([ORCID 0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X))
@@ -210,6 +212,6 @@ The author designed the study and made every research decision. An AI coding ass
 
 ## 📖 How to cite
 
-> PATEL, KEYUR SHAILESHKUMAR (2026). *The Monoculture Alarm: is AI narrowing the ideas of science?* Version 0.4.3. ORCID: https://orcid.org/0009-0008-5261-043X
+> PATEL, KEYUR SHAILESHKUMAR (2026). *The Monoculture Alarm: is AI narrowing the ideas of science?* Version 0.4.3. ORCID: https://orcid.org/0009-0008-5261-043X. Preregistration: https://osf.io/wvuc7/
 
 Machine-readable citation: `CITATION.cff`. License: MIT (code), CC BY 4.0 (Idea Diversity Index data).
