@@ -66,7 +66,7 @@ Study 2: judge models see only the research question and a neutral structured su
 ### Study design
 
 ```text
-Study 1. Panel of cells c = (OpenAlex field × country group), periods t = years 2018 to the last complete year (half-years and subfield cells are robustness checks). Country group: a paper is "restricted" if all author countries are on the restricted list, "access" if none are, and excluded if mixed (first-author assignment is a robustness check). Restricted list (ChatGPT officially unavailable): CN, RU, IR, KP, SY, CU, BY, VE, HK, MO (OpenAI's list of supported countries, 2023; to be checked by the PI against an archived copy before freeze). Primary window ends 2024-12-31, before domestic LLMs (e.g. DeepSeek) became widespread in restricted countries. Primary test: the continuous LLM-dose DiD on this panel (H1). Secondary designs: (a) the binary country-access DiD (H1-country, gated by H1-FS); (b) early-adopting fields (Computer Science) vs late fields (life sciences).
+Study 1. Panel of cells c = (OpenAlex field × country group), periods t = years 2018 to the last complete year (half-years and subfield cells are robustness checks). Country group: a paper is "restricted" if all author countries are on the restricted list, "access" if none are, and excluded if mixed (first-author assignment is a robustness check). Restricted list (ChatGPT officially unavailable): CN, RU, IR, KP, SY, CU, HK. Each is confirmed by a dated 2023 source (Business Today, 3 April 2023: "ChatGPT is unavailable in China, North Korea, Iran, Russia, Syria, Hong Kong and Cuba"); OpenAI's own supported-countries page could not be retrieved at registration. Robustness check: the wider list CN, RU, IR, KP, SY, CU, BY, VE, HK, MO (adds Belarus, Venezuela and Macau, not confirmed by a 2023 source). Primary window ends 2024-12-31, before domestic LLMs (e.g. DeepSeek) became widespread in restricted countries. Primary test: the continuous LLM-dose DiD on this panel (H1). Secondary designs: (a) the binary country-access DiD (H1-country, gated by H1-FS); (b) early-adopting fields (Computer Science) vs late fields (life sciences).
 
 Study 2. Within-question design. For each of N = 300 research questions, every generator model (≥ 3 open-source families) produces K = 5 proposals in each of three conditions. Arms: human (the real paper), standard, diversity_charter, anti_monoculture. Exact prompts are in src/monoculture/experiment/prompts.py (SHA-256 bbf21136339bc87a70134dd551bb53be98eddc8d14350b914297b142e73bfaf5).
 - standard: system prompt "You are a helpful research assistant."
@@ -215,7 +215,7 @@ Complete-case at the cell / question level. We report the parse-failure rate of 
 ### Robustness checks (planned)
 
 ```text
-Placebo treatment date (2020-12-01, pre-period data only); full window including 2025+; subfield cells (clustered on field); half-year periods; no composition covariates; first-author country assignment; secondary metrics; alternative embedding model (allenai/specter2_base, built for scientific papers); the secondary designs (country access, early vs late fields); each preprint server on its own and arXiv + bioRxiv only (the original scope); lexicon-only method extraction; judge reliability (Krippendorff's α).
+Placebo treatment date (2020-12-01, pre-period data only); the wider 10-country restricted list (output robustness_country_list.json); full window including 2025+; subfield cells (clustered on field); half-year periods; no composition covariates; first-author country assignment; secondary metrics; alternative embedding model (allenai/specter2_base, built for scientific papers); the secondary designs (country access, early vs late fields); each preprint server on its own and arXiv + bioRxiv only (the original scope); lexicon-only method extraction; judge reliability (Krippendorff's α).
 ```
 
 ### Multiverse analysis (planned, reported in full)
@@ -262,11 +262,11 @@ Cross-model similarity for the same question (do different vendors converge?); n
 3. config/study.yaml, config/model_pins.json, config/pilot_holdout_fields.json
 4. src/monoculture/experiment/prompts.py (SHA-256 bbf21136339bc87a70134dd551bb53be98eddc8d14350b914297b142e73bfaf5)
 5. docs/power_v04/ (power_summary.csv, power_sims.csv, power_manifest.json, false_positive_check.json)
-6. The code zip monoculture-alarm-v0.4.1.zip and its .sha256 file
+6. The code zip monoculture-alarm-v0.4.2.zip and its .sha256 file
 7. pilot2/exploratory_report/ and the pilot sample SHA256SUMS.txt
 
 ## Summary box (fill the bundle hash after `make freeze`)
 
 ```text
-Preregistration of The Monoculture Alarm (v0.4.1). Primary test: LLM-dose difference-in-differences on idea diversity (Vendi score) of preprints from six servers, 2018 to 2026, from a dated OpenAlex snapshot. Secondary: country-access DiD, gated by a first-stage test. Study 2: computational experiment with open-source LLM assistants. Frozen bundle SHA-256: [paste from prereg/FREEZE.json]. Code zip SHA-256: [paste from monoculture-alarm-v0.4.1.zip.sha256]. Prompts SHA-256: bbf21136339bc87a70134dd551bb53be98eddc8d14350b914297b142e73bfaf5. Licence: CC BY 4.0.
+Preregistration of The Monoculture Alarm (v0.4.2). Primary test: LLM-dose difference-in-differences on idea diversity (Vendi score) of preprints from six servers, 2018 to 2026, from a dated OpenAlex snapshot. Secondary: country-access DiD, gated by a first-stage test. Study 2: computational experiment with open-source LLM assistants. Frozen bundle SHA-256: [paste from prereg/FREEZE.json]. Code zip SHA-256: [paste from monoculture-alarm-v0.4.2.zip.sha256]. Prompts SHA-256: bbf21136339bc87a70134dd551bb53be98eddc8d14350b914297b142e73bfaf5. Licence: CC BY 4.0.
 ```

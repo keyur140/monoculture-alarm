@@ -52,8 +52,11 @@ says("prereg: split sample one third", r"random third of papers")
 says(f"treatment start {fd['treatment_start']}", r"30 Nov 2022|2022-11-30|2022-12-01")
 says(f"placebo {dc['placebo_treatment_start']}", re.escape(dc["placebo_treatment_start"]))
 says(f"window end {fd['country_access']['primary_window_end']}", r"2024-12-31")
-says("restricted list", r"CN, RU, IR, KP, SY, CU, BY, VE, HK, MO")
-check("restricted list in config", fd["country_access"]["restricted"] == ["CN", "RU", "IR", "KP", "SY", "CU", "BY", "VE", "HK", "MO"])
+ca = fd["country_access"]
+says("restricted list", re.escape(", ".join(ca["restricted"])) + r"\. Each is confirmed by a dated 2023 source")
+says("robustness restricted list", re.escape(", ".join(ca["restricted_robustness"])) + r" \(adds")
+says("robustness list in robustness checks", r"wider 10-country restricted list")
+check("multiverse runs the country-list robustness", "restricted_robustness" in (ROOT / "src/monoculture/multiverse.py").read_text())
 says(f"assignment {fd['country_access']['assignment']}", r"\"restricted\" if all author countries")
 for sid in fd["source_ids"]:
     says(f"source {sid}", sid)

@@ -33,7 +33,7 @@ METRICS = ["vendi", "mean_pairwise_distance", "dispersion", "cluster_entropy",
 TRANSITION = {"2022H2", "2023H1", "2023"}  # "2023" when periods are years
 
 
-def panels_by_assignment(cfg: dict, log=None) -> dict[str, pd.DataFrame]:
+def panels_by_assignment(cfg: dict, log=None, assignments=("all_authors", "first_author")) -> dict[str, pd.DataFrame]:
     works = pd.read_parquet(data_path("works.parquet"))
     X = np.load(data_path("embeddings.npy"))
     works["_row"] = np.arange(len(works))
@@ -43,7 +43,7 @@ def panels_by_assignment(cfg: dict, log=None) -> dict[str, pd.DataFrame]:
         e = pd.read_parquet(ex)
         methods = dict(zip(e["work_id"], e["methods_json"].map(json.loads)))
     out = {}
-    for a in ["all_authors", "first_author"]:
+    for a in assignments:
         c = copy.deepcopy(cfg)
         c["field_data"]["country_access"]["assignment"] = a
         g = PANEL.assign_groups(works, c)
@@ -51,6 +51,30 @@ def panels_by_assignment(cfg: dict, log=None) -> dict[str, pd.DataFrame]:
         out[a] = P
         if log:
             log.info("panel for assignment=%s: %d cells", a, len(P))
+    return out
+
+
+def country_list_robustness(cfg: dict, log=None) -> dict:
+    """Preregistered robustness check: rebuild the panel with the wider
+    restricted-country list (country_access.restricted_robustness) and rerun
+    the primary dose test and the country DiD with its first-stage gate."""
+    ca = cfg["field_data"].get("country_access", {})
+    alt = ca.get("restricted_robustness")
+    if not alt or cfg["field_data"].get("design") != "country_access":
+        return {"skipped": True}
+    c = copy.deepcopy(cfg)
+    c["field_data"]["country_access"]["restricted"] = list(alt)
+    P = panels_by_assignment(c, log, assignments=["all_authors"])["all_authors"]
+    Q = DID.window(P, c)
+    if cfg["did"].get("blind", False):
+        Q = DID.blind_cells(Q, sub_seed(cfg["seed"], "blind"))
+    y = cfg["diversity"]["primary_metric"]
+    out = {"restricted": list(alt), "n_cells": int(len(Q)),
+           "country_did": DID.did(Q, y, c, boot=False)}
+    if "marker_rate" in Q:
+        fs = DID.did(Q, "marker_rate", c, boot=False)
+        out["first_stage_gate"] = DID.first_stage_gate(fs, c)
+        out["dose"] = DID.did(DID.dose_panel(Q), y, c, boot=False)
     return out
 
 
@@ -128,4 +152,6 @@ def run(cfg: dict):
         (R.out / "multiverse_summary.json").write_text(json.dumps(summ, indent=2))
         plot(S, R.out)
         R.notes.update(summ)
+        rob = country_list_robustness(c, R.log)
+        (R.out / "robustness_country_list.json").write_text(json.dumps(rob, indent=2, default=float))
         return summ

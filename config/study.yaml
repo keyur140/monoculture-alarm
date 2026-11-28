@@ -54,9 +54,14 @@ field_data:
   # (see did.primary_test).
   design: country_access            # country_access | llm_dose | field_early_late
   country_access:
-    # Countries where ChatGPT was officially unavailable after launch.
-    # Source: OpenAI supported-countries list (2023). Verify before freezing.
-    restricted: [CN, RU, IR, KP, SY, CU, BY, VE, HK, MO]   # [YOUR CALL] verify list
+    # Countries where ChatGPT was officially unavailable after launch, each
+    # confirmed by a dated 2023 source (Business Today, 3 Apr 2023: "ChatGPT is
+    # unavailable in China, North Korea, Iran, Russia, Syria, Hong Kong and Cuba").
+    # OpenAI's own page could not be retrieved (decision 2026-11-28, KEYUR).
+    restricted: [CN, RU, IR, KP, SY, CU, HK]
+    # Robustness check: the wider 10-country list of earlier drafts (adds
+    # Belarus, Venezuela, Macau, not confirmed by a 2023 source).
+    restricted_robustness: [CN, RU, IR, KP, SY, CU, BY, VE, HK, MO]
     # Paper is assigned to a group only if ALL author countries are in one
     # group; mixed-country papers are excluded from the primary analysis.
     assignment: all_authors         # all_authors | first_author | corresponding
