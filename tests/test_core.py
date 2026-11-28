@@ -104,3 +104,16 @@ def test_split_sample_dose_and_diversity_use_different_papers():
     frac = cfg["field_data"]["llm_dose"]["split_sample_fraction"]
     assert ((P["n_dose"] - np.ceil(frac * P["n_cell"])).abs() <= 1).all()
     assert (P["n_used"] <= P["n_cell"] - P["n_dose"]).all()
+
+
+def test_pin_stage_is_wired_and_digests_compare():
+    # `make pin` must reach pin.run (v0.4.2 printed "unknown stage pin")
+    import inspect
+    from monoculture import __main__ as M, pin
+    assert 's == "pin"' in inspect.getsource(M.main)
+    cfg = load_config()
+    pins = pin.load()
+    assert pins.get("embedding", {}).get("model") == cfg["embedding"]["model"]
+    for name, spec in cfg["llms"].items():
+        e = pins["llms"][name]
+        assert e["model"] == spec["model"] and e["digest"].startswith("sha256:")

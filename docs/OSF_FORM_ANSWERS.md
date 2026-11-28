@@ -146,6 +146,12 @@ So the study is well powered for effects of about 0.25 SD and larger, and, when 
 Fixed sample; no interim looks at outcomes.
 ```
 
+### Starting rule
+
+```text
+Pilot testing ended on 2026-11-06 with one reported exploratory run (run 2); no further pilot runs were made. Confirmatory data collection (make study1-blind, then make study2) starts only after this plan is registered, using the code, config and model pins fixed by prereg/FREEZE.json. Data collection ends when every matching work in the dated snapshot has been fetched (Study 1) and every planned proposal and rating has been generated (Study 2).
+```
+
 
 ## 4. Variables
 
@@ -186,6 +192,17 @@ Study 1: OLS two-way fixed effects
 Primary (H1): y_ct = α_c + γ_t + β · (Dose_c × Post_t) + δ'X_ct + ε_ct, where Dose_c is the cell's post-minus-pre rise in LLM-marker rate (z-scored across cells). Secondary (H1-country): the same with Access_c (0/1) instead of Dose_c. Outcomes are standardised by their pre-period SD (β in SD units). X_ct are cell-level composition covariates: mean log team size, log cell size, and the share of each preprint server in the cell. SEs clustered by field; p-values from a wild cluster bootstrap (Webb six-point weights, null imposed, 999 reps). Event study with period-specific coefficients (reference = 2022). Pre-trend test: differential linear trend in the pre-period (1 df). Parallel-trends sensitivity: a simplified relative-magnitudes bound (after Rambachan and Roth 2023): the breakdown value M̄ at which a post-period bias of M̄ times the largest pre-period event-study deviation would make the 95% CI reach 0. M̄ ≥ 1 is reported as robust to trend violations as large as any seen before treatment.
 
 Study 2: unit = question. For each comparison, paired difference across questions: paired t-test, 2,000-rep bootstrap 95% CI, Cohen's d_z. Non-inferiority: lower bound of the 95% bootstrap CI of (arm − standard) quality greater than −0.5.
+```
+
+### Transformations
+
+```text
+- Post_t: a paper is post-treatment if published on or after 2022-12-01 (ChatGPT release 30 Nov 2022); a cell-period counts as post if most of its papers are post (with yearly periods: 2023 onward).
+- Dose_c (H1): each cell's mean LLM-marker rate after minus before treatment, measured on the dose third of its papers, then z-scored across cells (mean 0, SD 1).
+- Access_c (H1-country): 1 for access-country cells, 0 for restricted-country cells; mixed-country papers are excluded.
+- Outcomes: each diversity outcome is standardised as (y minus its pre-period mean) divided by its pre-period SD, so β is in SD units.
+- Covariates: mean log team size, log cell size, and the share of each preprint server in the cell, entered as is.
+- Study 2: judge ratings stay on their 1 to 7 scale; method names are normalised (lower case; text in brackets and punctuation removed; simple plural endings stripped) before frequency and rarity counts. Differences are paired within question.
 ```
 
 ### Inference criteria
@@ -239,19 +256,36 @@ Cross-model similarity for the same question (do different vendors converge?); n
 
 ## 6. Known limitations (stated in advance)
 
+```text
+1. Study 1 is observational. Restricted-country researchers could still reach ChatGPT through VPNs or APIs, and domestic models appeared over time; both bias β toward zero. Country groups differ in many ways; the design assumes parallel trends, which we test.
+2. Embedding diversity measures diversity of wording and topic as seen by one model, not "ideas" directly. Secondary metrics and alternative embedders address this partly.
+3. Study 2 shows what AI assistants suggest, not what researchers do with the suggestions. It cannot prove that real researchers narrow; it tests whether a design change widens what the assistant offers.
+4. LLM judges are not human experts; they may favour LLM-style ideas. Structured blinding reduces but does not remove this.
+5. Generator models may have seen the real papers in training, which could inflate their overlap with human methods.
+6. The primary dose is measured, not assigned: cells that took up LLM-style vocabulary faster may differ in other ways (for example, more second-language authors using AI only for editing). The dose DiD removes fixed cell differences and common time shocks, but not trends that happen to track the dose. The placebo date and pre-trend test check this partly.
+7. Idea summaries are written by an LLM, which may itself make texts look more alike. The same summariser is applied to pre- and post-ChatGPT papers, so a uniform squeeze cancels out in the DiD, but a squeeze that differs by period (for example, if the summariser rewrites AI-polished abstracts differently) would not.
+8. Preprint servers differ in coverage and abstract availability in OpenAlex (many SSRN and OSF records have no abstract), and their mix shifts over time. Server shares are covariates, and server-by-server results are a robustness check.
+```
 
 ## 7. Deviations log
+
+```text
+Any change after freezing is listed in prereg/OSF_preregistration.md (section 7) with date, reason and the new config SHA-256, and reported as an OSF registration update. No deviations at registration.
+```
 
 
 ---
 
 ## Tick boxes and choices (KEYUR decides; recommendations given)
 
+OSF Preregistration template, version 4 (checked 2026-11-28). It replaced the older boxes "Existing data" and "Study type (one choice)". The mapping from the sections above to each box is in scripts/build_osf_responses.py, and the exact text sent to OSF is in docs/osf_draft_responses.json.
+
 | OSF question | Recommended answer | Why |
 |---|---|---|
-| Existing data | "Registration prior to analysis of the data" | Only the two pilot fields were analysed, and they are excluded and disclosed. |
-| Study type | "Observational Study" for Study 1, and say in the text that Study 2 is a computational experiment | OSF allows one choice; Study 1 is the primary test. |
-| Blinding | Tick "Personnel who analyze the data collected from the study are not aware of the treatment applied to any given group", and paste the Blinding text above | The first analysis runs with treatment shuffled across cells (make study1-blind), and Study 2 judges never see the arm or model. There are no human participants, so the other boxes do not apply. |
+| Foreknowledge of data or evidence | "Data exists but the authors have not observed it yet" | The confirmatory fields have not been downloaded or analysed. The two pilot fields were, and they are excluded and explained in the box below it. |
+| Study type (multi-select) | "Quasi-experimental design" and "Simulation study" | Study 1 is a difference-in-differences; Study 2 runs open-source models on existing questions, with no human participants. |
+| Intention for causal interpretation | "Indirect inference" | Study 1 is observational with a measured dose, so it cannot isolate the effect (limitations 1 and 6). Study 2's prompt comparison is direct, and the box text says so. |
+| Blinding (multi-select) | "Subjects will not be aware ..." and "Researchers or observers who code or interpret data ... will not be aware ..." | The subjects are models, and judges never see the arm or model; the first analysis runs on shuffled treatment. |
 | Embargo | Make public now, or embargo up to 4 years | Public now is more credible; embargo hides the design until you publish. |
 | Licence | CC BY 4.0 | Matches the data licence in the repo. |
 
@@ -262,11 +296,11 @@ Cross-model similarity for the same question (do different vendors converge?); n
 3. config/study.yaml, config/model_pins.json, config/pilot_holdout_fields.json
 4. src/monoculture/experiment/prompts.py (SHA-256 bbf21136339bc87a70134dd551bb53be98eddc8d14350b914297b142e73bfaf5)
 5. docs/power_v04/ (power_summary.csv, power_sims.csv, power_manifest.json, false_positive_check.json)
-6. The code zip monoculture-alarm-v0.4.2.zip and its .sha256 file
+6. The code zip monoculture-alarm-v0.4.3.zip and its .sha256 file
 7. pilot2/exploratory_report/ and the pilot sample SHA256SUMS.txt
 
 ## Summary box (fill the bundle hash after `make freeze`)
 
 ```text
-Preregistration of The Monoculture Alarm (v0.4.2). Primary test: LLM-dose difference-in-differences on idea diversity (Vendi score) of preprints from six servers, 2018 to 2026, from a dated OpenAlex snapshot. Secondary: country-access DiD, gated by a first-stage test. Study 2: computational experiment with open-source LLM assistants. Frozen bundle SHA-256: [paste from prereg/FREEZE.json]. Code zip SHA-256: [paste from monoculture-alarm-v0.4.2.zip.sha256]. Prompts SHA-256: bbf21136339bc87a70134dd551bb53be98eddc8d14350b914297b142e73bfaf5. Licence: CC BY 4.0.
+Preregistration of The Monoculture Alarm (v0.4.3). Primary test: LLM-dose difference-in-differences on idea diversity (Vendi score) of preprints from six servers, 2018 to 2026, from a dated OpenAlex snapshot. Secondary: country-access DiD, gated by a first-stage test. Study 2: computational experiment with open-source LLM assistants. Frozen bundle SHA-256: [paste from prereg/FREEZE.json]. Code zip SHA-256: [paste from monoculture-alarm-v0.4.3.zip.sha256]. Prompts SHA-256: bbf21136339bc87a70134dd551bb53be98eddc8d14350b914297b142e73bfaf5. Licence: CC BY 4.0.
 ```

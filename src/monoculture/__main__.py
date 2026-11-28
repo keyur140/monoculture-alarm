@@ -49,7 +49,9 @@ def main(argv=None):
     if a.blind:
         cfg["did"]["blind"] = True
     s = a.stage
-    if s == "freeze":
+    if s == "pin":
+        from . import pin; pin.run(cfg)
+    elif s == "freeze":
         from . import freeze; freeze.run(cfg)
     elif s == "fetch":
         if cfg["field_data"].get("fetch_backend", "api") == "snapshot":
