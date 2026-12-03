@@ -11,6 +11,9 @@ version: 0.4.3
 date-released: 2026-11-28
 license: MIT
 identifiers:
+  - type: doi
+    value: "10.17605/OSF.IO/WVUC7"
+    description: "OSF preregistration DOI"
   - type: url
     value: "https://osf.io/wvuc7/"
     description: "OSF preregistration"
