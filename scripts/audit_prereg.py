@@ -118,10 +118,10 @@ check("no open [YOUR CALL] marks in prereg", not calls, f"{len(calls)} open: " +
 
 # --- author --------------------------------------------------------------------
 NAME, ORCID = "KEYUR SHAILESHKUMAR PATEL", "0009-0008-5261-043X"
-for f in ["README.md", "CITATION.cff", "LICENSE", "prereg/OSF_preregistration.md", "config/study.yaml"]:
+for f in ["README.md", "CITATION.cff", "NOTICE.md", "prereg/OSF_preregistration.md", "config/study.yaml"]:
     t = (ROOT / f).read_text()
     check(f"author name in {f}", NAME in t or ("KEYUR SHAILESHKUMAR" in t and "PATEL" in t))
-    check(f"ORCID in {f}", ORCID in t or f == "LICENSE")
+    check(f"ORCID in {f}", ORCID in t or f == "NOTICE.md")
 LAB_EMAIL = "kp26.research.lab@gmail.com"  # the only email allowed in public files (approved 2026-12-04)
 emails = [f for f in ROOT.rglob("*") if f.is_file() and f.suffix in {".py", ".md", ".cff", ".yaml", ".txt", ""}
           and re.search(r"[A-Za-z0-9._%+-]+@(gmail|outlook|hotmail|brunel)\.",
