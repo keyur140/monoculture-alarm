@@ -226,7 +226,7 @@ Machine-readable citation: `CITATION.cff`.
 ## ⚖️ Licence
 
 - **Code, version 0.5.0 and later:** GNU AGPL-3.0-only. Free for research, teaching and open-source use. If you run a changed version as an online service, you must share your changed source code with its users.
-- **Paid option:** a commercial licence for closed products or paid services, from the author. See `COMMERCIAL.md`.
+- **Paid option:** a commercial licence for closed products or paid services, from the author. See `COMMERCIAL.md`. Copyright and version notes: `NOTICE.md`.
 - **Documents, reports, figures and data outputs** (including the Idea Diversity Index): CC BY 4.0.
 - **Earlier versions stay MIT forever.** The version frozen in the OSF preregistration was released under MIT, and nothing here changes that. Files unchanged since then, including every file in `prereg/FREEZE.json`, can still be used under MIT.
 
