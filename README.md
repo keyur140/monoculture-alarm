@@ -1,5 +1,7 @@
 # 🌱 The Monoculture Alarm
 
+**A KP26 Research Lab project**
+
 **Is AI quietly making all of science think alike?**
 
 Preregistered on OSF on 28 November 2026: https://osf.io/wvuc7/ (DOI [10.17605/OSF.IO/WVUC7](https://doi.org/10.17605/OSF.IO/WVUC7)), frozen kit v0.4.3, bundle SHA-256 `a1eceb4384b81c71ae48367dbf92f2fc52f01bd026943cba26ebe49fb67824ff`. The full code, pilot data and docs are archived at https://osf.io/9r2kg/.
@@ -8,19 +10,21 @@ Preregistered on OSF on 28 November 2026: https://osf.io/wvuc7/ (DOI [10.17605/O
 [![DOI](https://img.shields.io/badge/DOI-10.17605%2FOSF.IO%2FWVUC7-blue)](https://doi.org/10.17605/OSF.IO/WVUC7)
 [![archive](https://img.shields.io/badge/OSF%20archive-code%20%2B%20pilot%20data-blue)](https://osf.io/9r2kg/)
 [![tests](https://github.com/keyur140/monoculture-alarm/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/monoculture-alarm/actions/workflows/tests.yml)
-![version](https://img.shields.io/badge/version-0.4.3-blue)
-![license code](https://img.shields.io/badge/code-MIT-green)
+![version](https://img.shields.io/badge/version-0.5.0-blue)
+![license code](https://img.shields.io/badge/code-AGPL--3.0%20%2B%20commercial-green)
 ![license data](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
 ![models](https://img.shields.io/badge/models-open--source%20only-purple)
 ![tests](https://img.shields.io/badge/tests-11%2F11%20pass-brightgreen)
 ![prereg audit](https://img.shields.io/badge/prereg%20audit-75%2F75%20pass-brightgreen)
 
-**Author:** KEYUR SHAILESHKUMAR PATEL ([ORCID 0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X))
+**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) ([ORCID 0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X))
 1. MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK
 2. Independent researcher
 
 _Conducted independently; not an official Brunel University London project._
+_KP26 Research Lab is the author's personal research name. It is not a registered company._
+**Lab contact:** kp26.research.lab@gmail.com
 
 ---
 
@@ -215,6 +219,19 @@ The author designed the study and made every research decision. An AI coding ass
 
 ## 📖 How to cite
 
-> PATEL, KEYUR SHAILESHKUMAR (2026). *The Monoculture Alarm: is AI narrowing the ideas of science?* Version 0.4.3. ORCID: https://orcid.org/0009-0008-5261-043X. Preregistration: https://doi.org/10.17605/OSF.IO/WVUC7
+> PATEL, KEYUR SHAILESHKUMAR (2026). *The Monoculture Alarm: is AI narrowing the ideas of science?* Version 0.5.0. KP26 Research Lab. ORCID: https://orcid.org/0009-0008-5261-043X. Preregistration: https://doi.org/10.17605/OSF.IO/WVUC7
 
-Machine-readable citation: `CITATION.cff`. License: MIT (code), CC BY 4.0 (Idea Diversity Index data).
+Machine-readable citation: `CITATION.cff`.
+
+## ⚖️ Licence
+
+- **Code, version 0.5.0 and later:** GNU AGPL-3.0-only. Free for research, teaching and open-source use. If you run a changed version as an online service, you must share your changed source code with its users.
+- **Paid option:** a commercial licence for closed products or paid services, from the author. See `COMMERCIAL.md`.
+- **Documents, reports, figures and data outputs** (including the Idea Diversity Index): CC BY 4.0.
+- **Earlier versions stay MIT forever.** The version frozen in the OSF preregistration was released under MIT, and nothing here changes that. Files unchanged since then, including every file in `prereg/FREEZE.json`, can still be used under MIT.
+
+| Version | File | SHA-256 |
+|---|---|---|
+| 0.4.3 | monoculture-alarm-v0.4.3.zip (on OSF: https://osf.io/9r2kg/) | d198177567bfae8fdb78f6ad028a434b5b1a15a5809202f5f2bb24bd2893c835 |
+
+The licence change touches no method, config, prompt or frozen file, so it is not a deviation from the preregistration.
