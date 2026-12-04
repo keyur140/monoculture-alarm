@@ -122,9 +122,11 @@ for f in ["README.md", "CITATION.cff", "LICENSE", "prereg/OSF_preregistration.md
     t = (ROOT / f).read_text()
     check(f"author name in {f}", NAME in t or ("KEYUR SHAILESHKUMAR" in t and "PATEL" in t))
     check(f"ORCID in {f}", ORCID in t or f == "LICENSE")
+LAB_EMAIL = "kp26.research.lab@gmail.com"  # the only email allowed in public files (approved 2026-12-04)
 emails = [f for f in ROOT.rglob("*") if f.is_file() and f.suffix in {".py", ".md", ".cff", ".yaml", ".txt", ""}
-          and re.search(r"[A-Za-z0-9._%+-]+@(gmail|outlook|hotmail|brunel)\.", f.read_text(errors="ignore"))]
-check("no personal email in any text file", not emails, ", ".join(str(e.relative_to(ROOT)) for e in emails))
+          and re.search(r"[A-Za-z0-9._%+-]+@(gmail|outlook|hotmail|brunel)\.",
+                        f.read_text(errors="ignore").replace(LAB_EMAIL, ""))]
+check("no personal email in any text file (lab email allowed)", not emails, ", ".join(str(e.relative_to(ROOT)) for e in emails))
 
 # --- report --------------------------------------------------------------------
 w = max(len(r[0]) for r in results)
