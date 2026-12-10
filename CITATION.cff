@@ -12,6 +12,9 @@ date-released: 2026-12-04
 license: AGPL-3.0-only
 identifiers:
   - type: doi
+    value: "10.17605/OSF.IO/9R2KG"
+    description: "OSF archive of the frozen code (v0.4.3), pilot data and documentation"
+  - type: doi
     value: "10.17605/OSF.IO/WVUC7"
     description: "OSF preregistration DOI"
   - type: url

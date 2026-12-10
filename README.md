@@ -4,7 +4,7 @@
 
 **Is AI quietly making all of science think alike?**
 
-Preregistered on OSF on 28 November 2026: https://osf.io/wvuc7/ (DOI [10.17605/OSF.IO/WVUC7](https://doi.org/10.17605/OSF.IO/WVUC7)), frozen kit v0.4.3, bundle SHA-256 `a1eceb4384b81c71ae48367dbf92f2fc52f01bd026943cba26ebe49fb67824ff`. The full code, pilot data and docs are archived at https://osf.io/9r2kg/.
+Preregistered on OSF on 28 November 2026: https://osf.io/wvuc7/ (DOI [10.17605/OSF.IO/WVUC7](https://doi.org/10.17605/OSF.IO/WVUC7)), frozen kit v0.4.3, bundle SHA-256 `a1eceb4384b81c71ae48367dbf92f2fc52f01bd026943cba26ebe49fb67824ff`. The full code, pilot data and docs are archived at https://doi.org/10.17605/OSF.IO/9R2KG.
 
 [![status](https://img.shields.io/badge/status-preregistered%20on%20OSF-brightgreen)](https://osf.io/wvuc7/)
 [![DOI](https://img.shields.io/badge/DOI-10.17605%2FOSF.IO%2FWVUC7-blue)](https://doi.org/10.17605/OSF.IO/WVUC7)
@@ -119,6 +119,8 @@ False-alarm check with 10 fields: the Webb wild bootstrap rejected a true null 5
 ---
 
 ## 🚀 Quick start
+
+**Full step-by-step rebuild, with every model digest, seed and hash: [`REPRODUCE.md`](REPRODUCE.md).** Every file's SHA-256 is in [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
 ```bash
 # Python 3.10+
