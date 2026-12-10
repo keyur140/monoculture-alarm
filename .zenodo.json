@@ -1,0 +1,46 @@
+{
+  "title": "The Monoculture Alarm: is AI narrowing the ideas of science?",
+  "upload_type": "software",
+  "version": "0.5.0",
+  "description": "Open, preregistered, fully computational study of whether large language models narrow the diversity of scientific ideas (Study 1: difference-in-differences on preprint idea diversity, 2018 to 2026, from a dated OpenAlex snapshot) and whether an anti-monoculture assistant widens it (Study 2: open-source LLMs). Preregistration: https://doi.org/10.17605/OSF.IO/WVUC7. A KP26 Research Lab project. Conducted independently; not an official Brunel University London project.",
+  "creators": [
+    {
+      "name": "PATEL, KEYUR SHAILESHKUMAR",
+      "orcid": "0009-0008-5261-043X",
+      "affiliation": "Department of Computer Science, Brunel University London (MSc Artificial Intelligence student); KP26 Research Lab (independent)"
+    }
+  ],
+  "license": "AGPL-3.0-only",
+  "access_right": "open",
+  "keywords": [
+    "science of science",
+    "large language models",
+    "idea diversity",
+    "difference-in-differences",
+    "open science",
+    "metascience",
+    "preregistration",
+    "reproducibility",
+    "Vendi score"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.17605/OSF.IO/WVUC7",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.17605/OSF.IO/9R2KG",
+      "relation": "isNewVersionOf",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/keyur140/monoculture-alarm",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Code from v0.5.0: AGPL-3.0-only, or a commercial licence from KP26 Research Lab (see COMMERCIAL.md; contact kp26.research.lab@gmail.com). Versions up to 0.4.3 remain MIT. Documents and data outputs: CC BY 4.0. KP26 Research Lab is the author's personal research name, not a registered company. Exact rebuild steps, model digests and seeds: REPRODUCE.md; file hashes: SHA256SUMS.txt."
+}
