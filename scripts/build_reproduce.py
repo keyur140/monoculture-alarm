@@ -120,6 +120,11 @@ def main():
         bad = [f for f in ["REPRODUCE.md"] if (ROOT / f).read_text() != want[f]]
         if (ROOT / "SHA256SUMS.txt").read_text() != sums():
             bad.append("SHA256SUMS.txt")
+        zen = ROOT / ".zenodo.json"  # Zenodo reads this on every GitHub release
+        if zen.exists():
+            cff = yaml.safe_load((ROOT / "CITATION.cff").read_text())
+            if str(json.loads(zen.read_text())["version"]) != str(cff["version"]):
+                bad.append(".zenodo.json version != CITATION.cff version")
         print("out of date:", bad or "none (run scripts/build_reproduce.py to update)")
         sys.exit(1 if bad else 0)
     (ROOT / "REPRODUCE.md").write_text(want["REPRODUCE.md"])
