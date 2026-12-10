@@ -14,6 +14,8 @@ jobs:
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest -q tests
       - run: python scripts/audit_prereg.py
+      - name: REPRODUCE.md and SHA256SUMS.txt are up to date
+        run: python scripts/build_reproduce.py --check
       - name: Frozen files unchanged since the OSF preregistration
         run: |
           python - <<'PY'
