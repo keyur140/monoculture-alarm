@@ -17,6 +17,8 @@ Preregistered on OSF on 28 November 2026: https://osf.io/wvuc7/ (DOI [10.17605/O
 ![models](https://img.shields.io/badge/models-open--source%20only-purple)
 ![tests](https://img.shields.io/badge/tests-11%2F11%20pass-brightgreen)
 ![prereg audit](https://img.shields.io/badge/prereg%20audit-75%2F75%20pass-brightgreen)
+[![Zenodo DOI](https://zenodo.org/badge/1435973917.svg)](https://zenodo.org/badge/latestdoi/1435973917)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/keyur140/monoculture-alarm/badge)](https://scorecard.dev/viewer/?uri=github.com/keyur140/monoculture-alarm)
 
 **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) ([ORCID 0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X))
 1. MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK
