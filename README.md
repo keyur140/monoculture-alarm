@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00B894,50:008A17,100:0072B2&height=150&section=header&text=The%20Monoculture%20Alarm&fontColor=ffffff&fontSize=44&desc=Is%20AI%20quietly%20making%20all%20of%20science%20think%20alike%3F&descSize=15&descAlignY=72" alt="The Monoculture Alarm" width="100%"/>
+  <img src="https://raw.githubusercontent.com/keyur140/keyur140/main/assets/kp26-banner.png" alt="KP26 Research Lab — Keyur Patel" width="720"></p> <p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:00B894,50:008A17,100:0072B2&height=150&section=header&text=The%20Monoculture%20Alarm&fontColor=ffffff&fontSize=44&desc=Is%20AI%20quietly%20making%20all%20of%20science%20think%20alike%3F&descSize=15&descAlignY=72" alt="The Monoculture Alarm" width="100%"/>
 </p>
 
 # 🌱 The Monoculture Alarm
